@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SchedulerProject.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="clr-namespace:SchedulerProject.UI"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SchedulerProject.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SchedulerProject">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+	
+	<Grid
+		ColumnDefinitions="25* 50* 25*">
+		
+		<Border
+			Grid.Column="0"
+			BorderThickness="2">
+			
+			
+			
+		</Border>
+		
+		
+		<!-- Main Panel -->
+		<Border
+			Grid.Column="1"
+			Padding="10">
+			
+			<Grid
+				RowDefinitions="Auto Auto Auto">
+				
+				<TextBlock 
+					Grid.Row="0"
+					Text="Process Simulation"
+					HorizontalAlignment="Center"
+					Margin="0 0 0 25"/>
+				
+				<Grid
+					Grid.Row="1"
+					RowDefinitions="* * *"
+					RowSpacing="10">
+					
+					
+					<ui:QueueComponent 
+						Grid.Row="0"
+						QueueName="New Queue"
+						QueueItems="{Binding NewQueueItems}"/>
+					<ui:QueueComponent 
+						Grid.Row="1"
+						QueueName="Waiting Queue"
+						QueueItems="{Binding WaitingQueueItems}"/>
+					<ui:QueueComponent 
+						Grid.Row="2"
+						QueueName="Ready Queue"
+						QueueItems="{Binding ReadyQueueItems}"/>
+					
+				</Grid>
+				
+			</Grid>
+		</Border>
+		
+		<!-- Creating a task side panel -->
+		<Border
+			Grid.Column="2"
+			Padding="10">
+			
+			<Grid
+				RowDefinitions="* Auto Auto *"
+				HorizontalAlignment="Center"
+				RowSpacing="25">
+				
+				<TextBlock
+					Grid.Row="0"
+					Text="Create a new task"
+					HorizontalAlignment="Center"/>
+				
+				<StackPanel
+					Grid.Row="1"
+					Orientation="Vertical"
+					Width="128">
+					
+					<TextBlock 
+						Text="Burst Time"
+						HorizontalAlignment="Center"/>
+					<TextBox />
+					
+				</StackPanel>
+				
+				<StackPanel
+					Grid.Row="2"
+					Orientation="Vertical"
+					Width="160">
+					
+					<TextBlock 
+						Text="Threads Required"
+						HorizontalAlignment="Center"/>
+					<TextBox />
+				</StackPanel>
+				
+				<Button 
+					Grid.Row="3"
+					Width="128"
+					Content="Create Task"
+					HorizontalAlignment="Center"
+					HorizontalContentAlignment="Center"
+					VerticalAlignment="Bottom"
+					Command="{Binding CreateTaskCommand}"/>
+			</Grid>
+		</Border>
+		
+		
+	</Grid>
+
+</Window>

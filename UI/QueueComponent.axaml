@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="clr-namespace:SchedulerProject.UI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SchedulerProject.UI.QueueComponent"
+             x:Name="Root">
+	
+	<StackPanel 
+		Orientation="Vertical">
+					
+		<TextBlock 
+			Text="{Binding QueueName, ElementName=Root}"/>
+		<Border
+			Padding="2.5 5"
+			BorderBrush="Red"
+			BorderThickness="2">
+						
+			<ScrollViewer
+				VerticalContentAlignment="Center"
+				VerticalAlignment="Center"
+				VerticalScrollBarVisibility="Hidden"
+				HorizontalScrollBarVisibility="Hidden">
+				
+				<ItemsControl
+					ItemsSource="{Binding QueueItems, ElementName=Root}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<StackPanel 
+								Orientation="Horizontal"
+								VerticalAlignment="Bottom"
+								Spacing="5"/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<ui:ProcessCard 
+								ProcessID="{ReflectionBinding ProcessId, StringFormat=pID: {0}}"
+								BurstTime="{ReflectionBinding BurstTime}"
+								ElapsedTime="{ReflectionBinding ElapsedTime}"/>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+		</Border>
+	</StackPanel>
+	
+</UserControl>
