@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using SchedulerProject.Models;
 using SchedulerProject.ViewModels;
 
 namespace SchedulerProject.UI;
@@ -23,10 +24,10 @@ public partial class QueueComponent : UserControl
         set => SetValue(QueueNameProperty, value);
     }
 
-    public static readonly StyledProperty<ObservableCollection<TaskViewModel>> QueueItemsProperty = AvaloniaProperty.Register<QueueComponent, ObservableCollection<TaskViewModel>>(
+    public static readonly StyledProperty<ObservableQueue<TaskViewModel>> QueueItemsProperty = AvaloniaProperty.Register<QueueComponent, ObservableQueue<TaskViewModel>>(
         nameof(QueueItems));
 
-    public ObservableCollection<TaskViewModel> QueueItems
+    public ObservableQueue<TaskViewModel> QueueItems
     {
         get => GetValue(QueueItemsProperty);
         set => SetValue(QueueItemsProperty, value);

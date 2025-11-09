@@ -10,10 +10,10 @@ public partial class ProcessCard : UserControl
         InitializeComponent();
     }
 
-    public static readonly StyledProperty<int> ProcessIDProperty = AvaloniaProperty.Register<ProcessCard, int>(
+    public static readonly StyledProperty<string> ProcessIDProperty = AvaloniaProperty.Register<ProcessCard, string>(
         nameof(ProcessID));
 
-    public int ProcessID
+    public string ProcessID
     {
         get => GetValue(ProcessIDProperty);
         set => SetValue(ProcessIDProperty, value);

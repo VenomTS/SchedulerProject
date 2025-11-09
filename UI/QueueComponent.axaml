@@ -37,7 +37,8 @@
 					<ItemsControl.ItemTemplate>
 						<DataTemplate>
 							<ui:ProcessCard 
-								ProcessID="{ReflectionBinding ProcessId, StringFormat=pID: {0}}"
+								Width="128"
+								ProcessID="{ReflectionBinding ProcessId}"
 								BurstTime="{ReflectionBinding BurstTime}"
 								ElapsedTime="{ReflectionBinding ElapsedTime}"/>
 						</DataTemplate>
