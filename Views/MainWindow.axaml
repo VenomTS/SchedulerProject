@@ -23,10 +23,52 @@
 			Grid.Column="0"
 			BorderThickness="2">
 			
-			<Button 
-				Content="Add Core"
-				HorizontalAlignment="Center"
-				Command="{Binding AddCoreCommand}"/>
+			<StackPanel
+				Orientation="Vertical"
+				VerticalAlignment="Center"
+				HorizontalAlignment="Center">
+				<Button 
+					Content="Add Core"
+					HorizontalAlignment="Center"
+					Margin="0 0 0 20"
+					Command="{Binding AddCoreCommand}"/>
+				
+				<StackPanel
+					Margin="0 0 0 20"
+					Orientation="Vertical">
+					
+					<TextBlock
+						Text="Select Scheduling Method"/>
+					
+					<RadioButton 
+						GroupName="First Group"
+						Content="First In - First Out"
+						IsChecked="True"
+						Command="{Binding ChangeSchedulingMethodCommand}"
+						CommandParameter="FIFO"/>
+					<RadioButton 
+						GroupName="First Group"
+						Content="First In - First Out + Priority"
+						Command="{Binding ChangeSchedulingMethodCommand}"
+						CommandParameter="FIFOP"/>
+					<RadioButton 
+						GroupName="First Group"
+						Content="Least Time First"
+						Command="{Binding ChangeSchedulingMethodCommand}"
+						CommandParameter="LTF"/>
+					<RadioButton 
+						GroupName="First Group"
+						Content="Least Time First + Priority"
+						Command="{Binding ChangeSchedulingMethodCommand}"
+						CommandParameter="LTFP"/>
+					
+				</StackPanel>
+				
+				<ToggleSwitch
+					HorizontalAlignment="Center"
+					Content="Use Aging"
+					Command="{Binding ToggleAgingCommand}"/>
+			</StackPanel>
 			
 		</Border>
 		
@@ -107,7 +149,7 @@
 			Padding="10">
 			
 			<Grid
-				RowDefinitions="* Auto Auto Auto *"
+				RowDefinitions="* Auto Auto Auto Auto *"
 				HorizontalAlignment="Center"
 				RowSpacing="25">
 				
@@ -144,6 +186,21 @@
 				<StackPanel
 					Grid.Row="3"
 					Orientation="Vertical"
+					Width="128">
+					
+					<TextBlock 
+						Text="Priority"
+						HorizontalAlignment="Center"/>
+					<NumericUpDown 
+						Increment="1"
+						Value="{Binding TaskPriority}"
+						Minimum="1"/>
+					
+				</StackPanel>
+				
+				<StackPanel
+					Grid.Row="4"
+					Orientation="Vertical"
 					Width="160">
 					
 					<TextBlock 
@@ -155,7 +212,7 @@
 				</StackPanel>
 				
 				<Button 
-					Grid.Row="4"
+					Grid.Row="5"
 					Width="128"
 					Content="Create Task"
 					HorizontalAlignment="Center"

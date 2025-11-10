@@ -38,6 +38,7 @@
 						<DataTemplate>
 							<ui:ProcessCard 
 								Width="128"
+								TaskPriority="{ReflectionBinding TaskPriority}"
 								ProcessID="{ReflectionBinding ProcessId}"
 								BurstTime="{ReflectionBinding BurstTime}"
 								ElapsedTime="{ReflectionBinding ElapsedTime}"/>

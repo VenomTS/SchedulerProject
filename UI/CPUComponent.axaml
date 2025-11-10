@@ -22,6 +22,7 @@
 				Grid.Column="1"
 				Width="128"
 				IsVisible="{Binding CoreTask, ElementName=Root, Converter={x:Static ObjectConverters.IsNotNull}}"
+				TaskPriority="{Binding CoreTask.TaskPriority, ElementName=Root}"
 				ProcessID="{Binding CoreTask.ProcessId, ElementName=Root}"
 				BurstTime="{Binding CoreTask.BurstTime, ElementName=Root}"
 				ElapsedTime="{Binding CoreTask.ElapsedTime, ElementName=Root}"/>

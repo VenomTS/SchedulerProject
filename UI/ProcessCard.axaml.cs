@@ -19,6 +19,15 @@ public partial class ProcessCard : UserControl
         set => SetValue(ProcessIDProperty, value);
     }
 
+    public static readonly StyledProperty<int> TaskPriorityProperty = AvaloniaProperty.Register<ProcessCard, int>(
+        nameof(TaskPriority));
+
+    public int TaskPriority
+    {
+        get => GetValue(TaskPriorityProperty);
+        set => SetValue(TaskPriorityProperty, value);
+    }
+
     public static readonly StyledProperty<int> BurstTimeProperty = AvaloniaProperty.Register<ProcessCard, int>(
         nameof(BurstTime));
 

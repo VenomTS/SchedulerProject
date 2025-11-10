@@ -14,6 +14,11 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty] private string _burstTime = "1";
     [ObservableProperty] private string _threadCount = "1";
     [ObservableProperty] private bool _requiresIOOperation;
+    [ObservableProperty] private int _taskPriority = 1;
+    
+    private SchedulingMethods _schedulingMethod = SchedulingMethods.FIFO;
+    private bool _useAging;
+    
 
     private bool CanCreateTask()
     {
@@ -35,14 +40,135 @@ public partial class MainWindowViewModel : ViewModelBase
     public ObservableCollection<CoreViewModel> Cores { get; set; } = [];
 
     private readonly List<int> ProcessIds = [];
+    
+    private TaskViewModel? GetNextTask()
+    {
+        return _schedulingMethod switch
+        {
+            SchedulingMethods.FIFOP => GetNextTaskFIFOP(),
+            SchedulingMethods.LTF => GetNextTaskLTF(),
+            SchedulingMethods.LTFP => GetNextTaskLTFP(),
+            _ => GetNextTaskFIFO()
+        };
+    }
+
+    private TaskViewModel? GetNextTaskFIFO() => ReadyQueue.Dequeue();
+
+    private TaskViewModel? GetNextTaskFIFOP()
+    {
+        var queueData = ReadyQueue.GetQueueData();
+
+        var highestPriorityTask =
+            queueData.FirstOrDefault(x => x.TaskPriority == queueData.Max(selector => selector.TaskPriority));
+
+        if (highestPriorityTask == null)
+            return null;
+
+        var index = queueData.IndexOf(highestPriorityTask);
+
+        ReadyQueue.RemoveElementAt(index);
+
+        return highestPriorityTask;
+    }
+
+    private TaskViewModel? GetNextTaskLTF()
+    {
+        var queueData = ReadyQueue.GetQueueData();
+
+        var index = -1;
+        var leastTime = int.MaxValue;
+
+        for (int i = 0; i < queueData.Count; i++)
+        {
+            var burstTime = queueData[i].BurstTime;
+            var elapsedTime = queueData[i].ElapsedTime;
+            var timeLeft = burstTime - elapsedTime;
+            if (timeLeft <= 0)
+                continue;
+
+            if (timeLeft >= leastTime)
+                continue;
+
+            leastTime = timeLeft;
+            index = i;
+        }
+
+        if (index == -1)
+            return null;
+
+        var element = queueData[index];
+
+        ReadyQueue.RemoveElementAt(index);
+        return element;
+    }
+
+    private TaskViewModel? GetNextTaskLTFP()
+    {
+        var queueData = ReadyQueue.GetQueueData();
+
+        var highestPriorityTasks =
+            queueData.FindAll(x => x.TaskPriority == queueData.Max(selector => selector.TaskPriority));
+
+        var index = -1;
+        var leastTime = int.MaxValue;
+
+        for (int i = 0; i < queueData.Count; i++)
+        {
+            var burstTime = queueData[i].BurstTime;
+            var elapsedTime = queueData[i].ElapsedTime;
+            var timeLeft = burstTime - elapsedTime;
+            if (timeLeft <= 0)
+                continue;
+
+            if (timeLeft >= leastTime)
+                continue;
+
+            leastTime = timeLeft;
+            index = i;
+        }
+        
+        if (index == -1)
+            return null;
+
+        var element = queueData[index];
+
+        ReadyQueue.RemoveElementAt(index);
+        return element;
+    }
 
     [RelayCommand]
     private void SimulateCycle()
     {
+        ExecuteAging();
         ExecuteTasks();
         NewToReady();
         AssignTasksToCores();
         ProceedWaiting();
+    }
+
+    [RelayCommand]
+    private void ToggleAging() => _useAging = !_useAging;
+
+    [RelayCommand]
+    private void ChangeSchedulingMethod(object data)
+    {
+        _schedulingMethod = data switch
+        {
+            "FIFOP" => SchedulingMethods.FIFOP,
+            "LTF" => SchedulingMethods.LTF,
+            "LTFP" => SchedulingMethods.LTFP,
+            _ => SchedulingMethods.FIFO,
+        };
+    }
+
+    private void ExecuteAging()
+    {
+        if (!_useAging)
+            return;
+        
+        var queueData = ReadyQueue.GetQueueData();
+        foreach (var task in queueData)
+            task.TaskPriority += 1;
     }
 
     private void ProceedWaiting()
@@ -83,11 +209,6 @@ public partial class MainWindowViewModel : ViewModelBase
             core.ExecuteTask();
     }
 
-    private TaskViewModel? GetNextTask()
-    {
-        return ReadyQueue.Dequeue();
-    }
-
     [RelayCommand(CanExecute = nameof(CanCreateTask))]
     private void CreateTask()
     {
@@ -105,6 +226,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 BurstTime = burstTime.Value,
                 RequiresIO = RequiresIOOperation,
                 InputOutputTick = random.Next(1, burstTime.Value),
+                TaskPriority = TaskPriority,
                 ElapsedTime = 0,
             };
             NewQueue.Enqueue(task);
@@ -118,6 +240,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 {
                     ProcessId = availableId.ToString() + GetChar(i),
                     RequiresIO = RequiresIOOperation,
+                    TaskPriority = TaskPriority,
                     ElapsedTime = 0,
                 });
 
@@ -139,6 +262,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         BurstTime = ThreadCount = "1";
+        TaskPriority = 1;
     }
 
     [RelayCommand]
@@ -198,4 +322,12 @@ public partial class MainWindowViewModel : ViewModelBase
 
         return (burstTime, threadCount);
     }
+}
+
+public enum SchedulingMethods
+{
+    FIFO, // First In - First Out
+    FIFOP, // First In - First Out + Priority
+    LTF, // Least Time First
+    LTFP, // Least Time First + Priority
 }

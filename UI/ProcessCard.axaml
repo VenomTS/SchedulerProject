@@ -21,8 +21,16 @@
 			<Grid RowDefinitions="* Auto">
 				<TextBlock 
 					Grid.Row="0"
-					HorizontalAlignment="Center"
-					Text="{Binding ProcessID, ElementName=Root, StringFormat=pID: {0}}"/>
+					HorizontalAlignment="Center">
+					<TextBlock.Text>
+						<MultiBinding
+							StringFormat="pID: {0} | Priority: {1}">
+							<Binding Path="ProcessID" ElementName="Root"/>
+							<Binding Path="TaskPriority" ElementName="Root"/>
+							
+						</MultiBinding>
+					</TextBlock.Text>
+				</TextBlock>
             
 				<ProgressBar
 					Grid.Row="1"

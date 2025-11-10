@@ -12,6 +12,7 @@ public partial class TaskViewModel : ViewModelBase
     [ObservableProperty] private bool _requiresIO;
     [ObservableProperty] private int _inputOutputTick;
     [ObservableProperty] private int _toWait;
+    [ObservableProperty] private int _taskPriority;
 
     public TaskViewModel()
     {
